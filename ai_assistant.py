@@ -23,6 +23,21 @@ Do not request or execute operating system commands.
 """
 
 def load_api_key():
+    # First, check environment variables
+    key = os.environ.get("OPENROUTER_API_KEY")
+    if key:
+        return key
+
+    # Then check Streamlit Cloud secrets
+    try:
+        import streamlit as st
+        key = st.secrets.get("OPENROUTER_API_KEY")
+        if key:
+            return str(key)
+    except Exception:
+        pass
+
+    # Finally, check the local .env file
     env_path = os.path.join(os.path.dirname(__file__), ".env")
 
     if not os.path.isfile(env_path):
@@ -33,13 +48,12 @@ def load_api_key():
             for line in file:
                 line = line.strip()
                 if line.startswith("OPENROUTER_API_KEY="):
-                    key = line.split("=", 1)[1].strip()
-                    return key.strip("\"'")
+                    return line.split("=", 1)[1].strip("\"'")
+
     except OSError:
         return None
 
     return None
-
 
 TOOLS = [
     {
