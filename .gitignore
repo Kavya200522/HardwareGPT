@@ -1,0 +1,16 @@
+
+# API keys and environment secrets
+.env
+.env.*
+!.env.example
+
+# Python virtual environment
+.venv/
+
+# Python cache files
+__pycache__/
+*.py[cod]
+
+# Testing and development
+.pytest_cache/
+.streamlit/secrets.toml
